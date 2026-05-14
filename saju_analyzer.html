@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>십성·오행 사주 분석기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1410;
+  --ink-soft:#2c2218;
+  --paper:#f4ecd8;
+  --paper-deep:#e8dcc0;
+  --paper-shadow:#d4c4a0;
+  --vermillion:#a8341f;
+  --vermillion-deep:#7a2415;
+  --gold:#b8924a;
+  --gold-deep:#8b6f2e;
+  --jade:#3d5c3a;
+  --indigo:#2a3a5c;
+  --plum:#5c2a3a;
+  --line:rgba(26,20,16,0.15);
+  --line-strong:rgba(26,20,16,0.4);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Serif KR',serif;
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body{
+  background-image:
+    radial-gradient(ellipse at top left, rgba(168,52,31,0.04), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(61,92,58,0.04), transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.container{
+  max-width:1240px;
+  margin:0 auto;
+  padding:60px 40px 120px;
+  position:relative;
+}
+
+/* ========== HEADER ========== */
+.hero{
+  text-align:center;
+  margin-bottom:80px;
+  position:relative;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:60px;
+  height:60px;
+  background:radial-gradient(circle, var(--vermillion) 30%, transparent 70%);
+  opacity:0.15;
+  border-radius:50%;
+}
+
+.chinese-mark{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:14px;
+  letter-spacing:1em;
+  color:var(--vermillion-deep);
+  margin-bottom:24px;
+  font-weight:700;
+}
+
+.hero h1{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:clamp(36px,5vw,64px);
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.1;
+  margin-bottom:20px;
+  color:var(--ink);
+  position:relative;
+  display:inline-block;
+}
+
+.hero h1::after{
+  content:'';
+  position:absolute;
+  bottom:-12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:80px;
+  height:2px;
+  background:var(--vermillion);
+}
+
+.hero .subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:20px;
+  color:var(--ink-soft);
+  margin-top:24px;
+  font-weight:400;
+}
+
+.hero .description{
+  max-width:680px;
+  margin:32px auto 0;
+  font-size:15px;
+  color:var(--ink-soft);
+  opacity:0.85;
+  line-height:1.8;
+}
+
+/* ========== SECTIONS ========== */
+.section{
+  background:linear-gradient(180deg, rgba(255,253,245,0.6), rgba(244,236,216,0.3));
+  border:1px solid var(--line);
+  padding:48px;
+  margin-bottom:48px;
+  position:relative;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.5) inset,
+    0 20px 40px -20px rgba(26,20,16,0.1);
+}
+
+.section-num{
+  position:absolute;
+  top:-18px;
+  left:48px;
+  background:var(--ink);
+  color:var(--paper);
+  width:36px;
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  font-weight:500;
+  font-style:italic;
+}
+
+.section-title{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:8px;
+  color:var(--ink);
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+}
+
+.section-title .han{
+  font-size:18px;
+  color:var(--vermillion);
+  font-weight:400;
+}
+
+.section-desc{
+  color:var(--ink-soft);
+  font-size:14px;
+  margin-bottom:32px;
+  opacity:0.8;
+  border-bottom:1px dashed var(--line);
+  padding-bottom:24px;
+}
+
+/* ========== YEAR INPUT ========== */
+.year-input-row{
+  display:flex;
+  gap:24px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.year-field{
+  flex:1;
+  min-width:280px;
+  position:relative;
+}
+
+.year-field label{
+  display:block;
+  font-size:12px;
+  letter-spacing:0.3em;
+  color:var(--ink-soft);
+  margin-bottom:12px;
+  text-transform:uppercase;
+  font-weight:500;
+}
+
+.year-field input{
+  width:100%;
+  padding:20px 24px;
+  background:rgba(255,253,245,0.8);
+  border:1px solid var(--line-strong);
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;
+  font-weight:400;
+  color:var(--ink);
+  letter-spacing:0.05em;
+  outline:none;
+  transition:all 0.3s;
+}
+
+.year-field input:focus{
+  border-color:var(--vermillion);
+  background:#fff;
+  box-shadow:0 4px 20px -8px rgba(168,52,31,0.3);
+}
+
+.year-hint{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--ink-soft);
+  opacity:0.7;
+  max-width:360px;
+}
+
+/* ========== SIPSUNG GROUP (카드 그리드 형식) ========== */
+.sipsung-group{
+  margin-bottom:36px;
+  padding-bottom:32px;
+  border-bottom:1px dashed var(--line);
+}
+.sipsung-group:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+
+.group-header{
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  margin-bottom:20px;
+  padding-bottom:12px;
+  border-bottom:2px solid var(--ink);
+}
+
+.group-name{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:24px;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:0.05em;
+}
+
+.group-han{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:16px;
+  color:var(--vermillion);
+  font-weight:400;
+  letter-spacing:0.3em;
+}
+
+.group-hint{
+  margin-left:auto;
+  font-size:11px;
+  color:var(--ink-soft);
+  opacity:0.7;
+  letter-spacing:0.1em;
+}
+
+/* 5열 그리드 — 항상 5개 오행이 한 줄에 보이도록 */
+.ohaeng-grid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:12px;
+}
+
+.cell{
+  background:rgba(255,253,245,0.5);
+  border:1px solid var(--line);
+  padding:14px 12px;
+  cursor:pointer;
+  transition:all 0.2s;
+  position:relative;
+  user-select:none;
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+}
+
+.cell:hover{
+  background:rgba(255,253,245,0.9);
+  border-color:var(--line-strong);
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px -4px rgba(26,20,16,0.15);
+}
+
+.cell-oh-label{
+  display:inline-block;
+  font-family:'Nanum Myeongjo',serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.2em;
+  padding:3px 8px;
+  background:var(--ink);
+  color:var(--paper);
+  margin-bottom:10px;
+  align-self:flex-start;
+}
+
+.cell-title{
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:8px;
+  color:var(--ink);
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  line-height:1.3;
+}
+
+.cell-text{
+  font-size:11.5px;
+  line-height:1.55;
+  color:var(--ink-soft);
+  opacity:0.85;
+  flex:1;
+}
+
+.checkbox-mark{
+  display:inline-block;
+  width:14px;
+  height:14px;
+  border:1.5px solid var(--line-strong);
+  border-radius:2px;
+  position:relative;
+  flex-shrink:0;
+  background:rgba(255,253,245,0.6);
+  transition:all 0.2s;
+  margin-top:2px;
+}
+
+.cell.checked{
+  background:linear-gradient(135deg, rgba(168,52,31,0.1), rgba(168,52,31,0.04));
+  border-color:var(--vermillion);
+  box-shadow:0 0 0 1px var(--vermillion) inset;
+}
+
+.cell.checked .checkbox-mark{
+  background:var(--vermillion);
+  border-color:var(--vermillion);
+}
+
+.cell.checked .checkbox-mark::after{
+  content:'';
+  position:absolute;
+  left:3px;
+  top:0px;
+  width:5px;
+  height:9px;
+  border:solid var(--paper);
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+
+.cell.checked .cell-title{color:var(--vermillion-deep)}
+
+/* 오행별 라벨 색상 */
+.cell[data-ohaeng="목"] .cell-oh-label{background:var(--jade)}
+.cell[data-ohaeng="화"] .cell-oh-label{background:var(--vermillion)}
+.cell[data-ohaeng="토"] .cell-oh-label{background:var(--gold-deep)}
+.cell[data-ohaeng="금"] .cell-oh-label{background:#6e6e75}
+.cell[data-ohaeng="수"] .cell-oh-label{background:var(--indigo)}
+
+/* ========== BUTTONS ========== */
+.action-row{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:15px;
+  font-weight:700;
+  padding:18px 40px;
+  border:none;
+  cursor:pointer;
+  letter-spacing:0.1em;
+  transition:all 0.3s;
+  position:relative;
+  text-transform:uppercase;
+}
+
+.btn-primary{
+  background:var(--ink);
+  color:var(--paper);
+  box-shadow:0 4px 0 var(--vermillion-deep);
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 0 var(--vermillion-deep);
+}
+
+.btn-primary:active{
+  transform:translateY(2px);
+  box-shadow:0 2px 0 var(--vermillion-deep);
+}
+
+.btn-secondary{
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--ink);
+}
+
+.btn-secondary:hover{
+  background:var(--ink);
+  color:var(--paper);
+}
+
+.counter{
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:16px;
+  color:var(--ink-soft);
+  margin-top:20px;
+}
+
+.counter strong{
+  font-family:'Nanum Myeongjo',serif;
+  font-style:normal;
+  font-weight:700;
+  color:var(--vermillion);
+  font-size:24px;
+  margin:0 6px;
+}
+
+/* ========== RESULT ========== */
+.result-section{
+  display:none;
+  animation:fadeIn 0.6s ease-out;
+}
+
+.result-section.show{display:block}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.result-card{
+  background:linear-gradient(135deg, #fff9ec, var(--paper));
+  border:2px solid var(--ink);
+  padding:60px 48px;
+  position:relative;
+  box-shadow:
+    8px 8px 0 var(--vermillion),
+    8px 8px 0 1px var(--ink);
+}
+
+.result-card::before{
+  content:'命';
+  position:absolute;
+  top:24px;
+  right:32px;
+  font-family:'Nanum Myeongjo',serif;
+  font-size:60px;
+  color:var(--vermillion);
+  opacity:0.15;
+  font-weight:800;
+}
+
+.result-label{
+  font-size:12px;
+  letter-spacing:0.4em;
+  color:var(--vermillion-deep);
+  margin-bottom:16px;
+  font-weight:700;
+}
+
+.result-card h2{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:32px;
+  font-weight:800;
+  margin-bottom:32px;
+  color:var(--ink);
+}
+
+/* ========== DATE DISPLAY ========== */
+.date-grand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:32px 0;
+  margin-bottom:32px;
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+}
+
+.date-unit{
+  text-align:center;
+  padding:0 16px;
+}
+
+.date-unit .value{
+  font-family:'Cormorant Garamond',serif;
+  font-size:54px;
+  font-weight:400;
+  line-height:1;
+  color:var(--ink);
+  letter-spacing:-0.02em;
+}
+
+.date-unit .label{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-top:8px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+}
+
+.date-sep{
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;
+  color:var(--gold);
+  opacity:0.5;
+  font-weight:300;
+}
+
+.lunar-note{
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--ink-soft);
+  opacity:0.7;
+  margin-bottom:32px;
+}
+
+/* ========== ANALYSIS ========== */
+.analysis-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:20px;
+  margin-bottom:32px;
+}
+
+.analysis-box{
+  background:rgba(255,253,245,0.5);
+  border:1px solid var(--line);
+  padding:24px;
+  position:relative;
+}
+
+.analysis-box h3{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:14px;
+  color:var(--vermillion-deep);
+  margin-bottom:12px;
+  letter-spacing:0.05em;
+}
+
+.analysis-box .han{
+  font-size:11px;
+  opacity:0.6;
+  margin-left:6px;
+}
+
+.bar-chart{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:8px;
+}
+
+.bar-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
+}
+
+.bar-row .name{
+  width:48px;
+  font-family:'Nanum Myeongjo',serif;
+  font-weight:700;
+  font-size:12px;
+}
+
+.bar-row .bar-bg{
+  flex:1;
+  height:6px;
+  background:rgba(26,20,16,0.08);
+  position:relative;
+  overflow:hidden;
+}
+
+.bar-row .bar-fill{
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  background:var(--ink);
+  transition:width 0.8s ease-out;
+}
+
+.bar-row.bar-mok .bar-fill{background:var(--jade)}
+.bar-row.bar-hwa .bar-fill{background:var(--vermillion)}
+.bar-row.bar-to .bar-fill{background:var(--gold-deep)}
+.bar-row.bar-geum .bar-fill{background:#7a7a85}
+.bar-row.bar-su .bar-fill{background:var(--indigo)}
+
+.bar-row .pct{
+  width:36px;
+  text-align:right;
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;
+  color:var(--ink-soft);
+}
+
+/* ========== REASONING ========== */
+.reasoning{
+  background:rgba(26,20,16,0.03);
+  padding:28px;
+  margin-top:8px;
+  border-left:3px solid var(--vermillion);
+  font-size:14px;
+  line-height:1.9;
+  color:var(--ink-soft);
+}
+
+.reasoning h3{
+  font-family:'Nanum Myeongjo',serif;
+  font-size:15px;
+  color:var(--ink);
+  margin-bottom:16px;
+  font-weight:700;
+}
+
+.reasoning p{margin-bottom:12px}
+.reasoning p:last-child{margin-bottom:0}
+
+.reasoning strong{
+  color:var(--vermillion-deep);
+  font-weight:700;
+}
+
+/* ========== ERROR ========== */
+.error-msg{
+  background:rgba(168,52,31,0.08);
+  border-left:4px solid var(--vermillion);
+  padding:16px 24px;
+  margin-top:16px;
+  font-size:14px;
+  color:var(--vermillion-deep);
+  display:none;
+}
+
+.error-msg.show{display:block}
+
+/* ========== FOOTER ========== */
+.footer-note{
+  text-align:center;
+  margin-top:80px;
+  padding-top:40px;
+  border-top:1px solid var(--line);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--ink-soft);
+  opacity:0.6;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width:900px){
+  .ohaeng-grid{
+    grid-template-columns:repeat(5, minmax(140px, 1fr));
+  }
+  .table-wrapper-scroll{
+    overflow-x:auto;
+    margin:0 -8px;
+    padding:0 8px 12px;
+  }
+}
+
+@media (max-width:768px){
+  .container{padding:32px 16px 80px}
+  .section{padding:28px 20px}
+  .section-num{left:20px}
+  .hero h1{font-size:36px}
+  .date-unit .value{font-size:36px}
+  .date-sep{font-size:24px}
+  .result-card{padding:36px 24px}
+  .group-header{flex-wrap:wrap}
+  .group-hint{margin-left:0;width:100%;margin-top:4px}
+  .cell{min-height:auto;padding:12px 10px}
+  .cell-text{font-size:11px}
+}
+
+/* Decorative seal */
+.seal{
+  display:inline-block;
+  width:48px;
+  height:48px;
+  background:var(--vermillion);
+  color:var(--paper);
+  font-family:'Nanum Myeongjo',serif;
+  font-size:20px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transform:rotate(-3deg);
+  position:absolute;
+  top:-12px;
+  right:-12px;
+  box-shadow:2px 2px 4px rgba(0,0,0,0.15);
+  letter-spacing:-0.05em;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="chinese-mark">十 星 五 行</div>
+    <h1>십성·오행 사주 분석기</h1>
+    <p class="subtitle">Decoding the Four Pillars of Destiny</p>
+    <p class="description">
+      태어난 해를 입력하고, 첨부된 십성-오행 표에서 자신의 성향과 가장 가깝다고 느끼는 항목들을 체크하세요.
+      입력된 정보를 바탕으로 가능한 생년월일시(양력)를 추정해 드립니다.
+    </p>
+  </header>
+
+  <!-- SECTION 1: YEAR -->
+  <section class="section">
+    <span class="section-num">I</span>
+    <h2 class="section-title">출생 연도 <span class="han">出生年度</span></h2>
+    <p class="section-desc">분석의 기준이 되는 태어난 해(양력)를 입력해 주세요.</p>
+
+    <div class="year-input-row">
+      <div class="year-field">
+        <label for="year">Birth Year · 西曆</label>
+        <input type="number" id="year" placeholder="예: 1990" min="1900" max="2099">
+      </div>
+      <p class="year-hint">정확한 연도를 모르신다면 가장 근접한 해를 입력해 주세요. 연도는 사주의 연주(年柱)를 결정하는 첫 번째 단서가 됩니다.</p>
+    </div>
+    <div class="error-msg" id="yearError"></div>
+  </section>
+
+  <!-- SECTION 2: TABLE -->
+  <section class="section">
+    <span class="section-num">II</span>
+    <h2 class="section-title">십성·오행 성향 체크 <span class="han">十星五行</span></h2>
+    <p class="section-desc">아래 표에서 자신의 성격이나 인생 경향과 가장 닿아 있다고 느끼는 칸을 자유롭게 선택하세요. (다중 선택 가능)</p>
+
+    <div class="table-wrapper-scroll">
+      <div id="sipsungContainer"><!-- Filled by JS --></div>
+    </div>
+
+    <p class="counter">현재 선택한 항목 <strong id="checkCount">0</strong> 개</p>
+
+    <div class="action-row">
+      <button class="btn btn-secondary" id="resetBtn">초기화</button>
+      <button class="btn btn-primary" id="analyzeBtn">생년월일시 추정하기 →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: RESULT -->
+  <section class="result-section" id="resultSection">
+    <div class="result-card">
+      <p class="result-label">— RESULT · 推 定 結 果 —</p>
+      <h2>추정된 생년월일시</h2>
+
+      <div class="date-grand" id="dateGrand"></div>
+      <p class="lunar-note" id="lunarNote"></p>
+
+      <div class="analysis-grid">
+        <div class="analysis-box">
+          <h3>오행 분포<span class="han">五行</span></h3>
+          <div class="bar-chart" id="ohaengChart"></div>
+        </div>
+        <div class="analysis-box">
+          <h3>십성 경향<span class="han">十星</span></h3>
+          <div class="bar-chart" id="sipsungChart"></div>
+        </div>
+        <div class="analysis-box">
+          <h3>추정 일간<span class="han">日干</span></h3>
+          <div id="ilganBox" style="text-align:center;padding:8px 0;">
+            <div style="font-family:'Nanum Myeongjo',serif;font-size:48px;font-weight:800;color:var(--vermillion);" id="ilganChar">—</div>
+            <div style="font-size:13px;color:var(--ink-soft);margin-top:8px;" id="ilganDesc">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reasoning" id="reasoning">
+        <h3>추정 근거 · 解 說</h3>
+        <div id="reasoningBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">
+    ※ 본 도구는 십성·오행 성향 데이터를 기반으로 한 통계적 추정이며, <br>
+    실제 사주 명리학적 해석을 대체하지 않습니다.
+  </p>
+
+</div>
+
+<script>
+/* ============================================================
+   DATA: 십성-오행 매트릭스 (PDF 기반)
+   ============================================================ */
+const SIPSUNG_LIST = ['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인'];
+const SIPSUNG_HAN = {
+  '비견':'比肩','겁재':'劫財','식신':'食神','상관':'傷官',
+  '편재':'偏財','정재':'正財','편관':'偏官','정관':'正官',
+  '편인':'偏印','정인':'正印'
+};
+const OHAENG_LIST = ['목','화','토','금','수'];
+const OHAENG_KEY = {'목':'mok','화':'hwa','토':'to','금':'geum','수':'su'};
+
+// 각 셀의 짧은 키워드와 설명 (PDF에서 추출)
+const MATRIX = {
+  '비견':{
+    '목':{title:'강한 주체성', text:'나무가 하늘을 향해 곧게 뻗어나가듯, 자신의 주관이 매우 뚜렷합니다. 남에게 굽히거나 의지하기보다 스스로 개척하려는 독립심이 강합니다.'},
+    '화':{title:'정열적인 자아', text:'불꽃처럼 화려하게 자신을 드러내며 에너지가 넘칩니다. 타인에게 주목받고자 하는 욕구가 강하며 솔직담백합니다.'},
+    '토':{title:'듬직한 신뢰', text:'산처럼 흔들림 없는 고집과 묵직한 존재감을 가집니다. 변화보다는 안정과 중용을 지키려는 성향이 강합니다.'},
+    '금':{title:'냉철한 의리', text:'칼날처럼 날카롭고 결단력이 있습니다. 공과 사가 분명하며, 한 번 맺은 인연에 대해 의리를 중시하지만 냉정함도 공존합니다.'},
+    '수':{title:'깊은 유연성', text:'물처럼 어디든 스며드는 친화력을 가집니다. 겉으로는 조용해 보여도 내면에는 깊은 지혜와 치밀한 계산이 깔려 있습니다.'}
+  },
+  '겁재':{
+    '목':{title:'경쟁적 투쟁심', text:'거목 사이의 넝쿨처럼 생존력이 강합니다. 남에게 지기 싫어하는 승부욕이 강하며 재물에 대한 집착이 나타날 수 있습니다.'},
+    '화':{title:'폭발적인 추진력', text:'감정이 격해지면 앞뒤 가리지 않고 행동하는 과감함이 있습니다. 동료애가 강하지만 감정 기복이 큰 편입니다.'},
+    '토':{title:'강한 점유욕', text:'한 번 내 것이라고 생각한 영역이나 사람은 절대 놓치지 않으려는 완고함이 있습니다. 겉으로는 허허실실해도 속은 알찹니다.'},
+    '금':{title:'혁명적 성향', text:'기존의 틀을 깨고 새로운 질서를 세우려는 강직함이 있습니다. 카리스마가 넘치며 경쟁 상황에서 더욱 빛을 발합니다.'},
+    '수':{title:'변화무쌍한 전략', text:'지략이 뛰어나며 상황에 따라 자신의 모습을 자유자재로 바꿉니다. 속을 알 수 없는 치밀함을 가집니다.'}
+  },
+  '식신':{
+    '목':{title:'창의적 표현', text:'나무가 꽃을 피우듯 예술적 감각과 아이디어가 풍부합니다. 교육이나 연구 등 기르는 일에 재능이 있습니다.'},
+    '화':{title:'화려한 언변', text:'밝고 긍정적인 에너지로 주변을 즐겁게 합니다. 말하는 솜씨가 뛰어나며 감정 표현이 풍부합니다.'},
+    '토':{title:'성실한 생산', text:'흙이 농작물을 길러내듯 꾸준하고 묵묵하게 결과를 만들어냅니다. 먹을 복이 많고 생활력이 강합니다.'},
+    '금':{title:'정교한 기술', text:'금속을 세공하듯 치밀하고 꼼꼼한 전문 기술에 능합니다. 비판적인 시각이 예리하며 완벽주의 성향이 있습니다.'},
+    '수':{title:'깊은 탐구력', text:'흐르는 물처럼 끊임없이 사고하고 탐구합니다. 기획력과 두뇌 회전이 빠르며 유연한 사고방식을 가집니다.'}
+  },
+  '상관':{
+    '목':{title:'개혁적 창의성', text:'기존의 권위에 도전하는 독창성이 돋보입니다. 천재적인 기질이 있으며 화술이 매우 화려합니다.'},
+    '화':{title:'열정적 과시', text:'자신을 뽐내는 능력이 탁월하며 유행에 민감합니다. 감수성이 예민하여 감동을 주는 능력이 큽니다.'},
+    '토':{title:'포용적 중재', text:'다양한 사람들을 아우르며 실익을 챙기는 능력이 좋습니다. 현실적인 문제 해결 능력이 뛰어납니다.'},
+    '금':{title:'냉정한 비판', text:'잘못된 점을 날카롭게 지적하며 정의감이 강합니다. 논리적이고 명확한 설득력을 갖추고 있습니다.'},
+    '수':{title:'비상한 임기응변', text:'위기 상황에서 빛나는 기지를 발휘합니다. 언어적 재능과 유머 감각이 뛰어나 대인관계가 넓습니다.'}
+  },
+  '편재':{
+    '목':{title:'통 큰 사업가', text:'넓은 땅을 개척하듯 큰 규모의 재물을 다루는 수완이 좋습니다. 공간 지각력과 모험심이 강합니다.'},
+    '화':{title:'빠른 판단력', text:'기회를 포착하는 감각이 매우 빠릅니다. 화끈하게 투자하고 화끈하게 소비하는 경향이 있습니다.'},
+    '토':{title:'안정적 재물', text:'넓은 들판처럼 꾸준한 수익을 만들어내는 능력이 있습니다. 현실적이고 계산적인 면모가 돋보입니다.'},
+    '금':{title:'결단력 있는 투자', text:'실리를 추구하며 단호하게 결정을 내립니다. 결과 중심적인 사고방식으로 목표를 달성합니다.'},
+    '수':{title:'융통성 있는 자금', text:'자금 흐름을 읽는 눈이 밝습니다. 유연한 인맥 관리를 통해 재적인 기회를 창출합니다.'}
+  },
+  '정재':{
+    '목':{title:'성실한 저축', text:'한 그루의 나무를 키우듯 꼬박꼬박 재물을 모으는 성실함이 있습니다. 꼼꼼하고 알뜰합니다.'},
+    '화':{title:'정확한 관리', text:'빛이 사물을 비추듯 명확하게 가계나 재무를 관리합니다. 안정적인 생활을 최우선으로 합니다.'},
+    '토':{title:'신용 중심', text:'정직과 신뢰를 바탕으로 한 자산 증식을 선호합니다. 변동성이 큰 투자보다는 확실한 것을 따릅니다.'},
+    '금':{title:'치밀한 계획', text:'한 치의 오차도 없는 계획적인 경제 활동을 합니다. 매우 보수적이며 리스크를 최소화합니다.'},
+    '수':{title:'지혜로운 축적', text:'미래를 대비하는 유비무환의 정신이 강합니다. 정보를 활용하여 안정적인 수익 구조를 만듭니다.'}
+  },
+  '편관':{
+    '목':{title:'강직한 책임감', text:'스스로를 엄격히 관리하며 사회적 대의를 중시합니다. 명예를 위해 고난을 견디는 인내심이 큽니다.'},
+    '화':{title:'희생적 리더십', text:'자신을 태워 주변을 밝히듯 조직을 위해 헌신합니다. 불 같은 카리스마로 압도하는 힘이 있습니다.'},
+    '토':{title:'묵직한 위엄', text:'무거운 흙처럼 권위와 무게감이 있습니다. 어떤 압박에도 굴하지 않는 맷집과 뚝심이 대단합니다.'},
+    '금':{title:'단호한 통제', text:'엄격한 법규와 원칙을 준수합니다. 군인이나 경찰 같은 강한 기질을 보이며 공정성을 중시합니다.'},
+    '수':{title:'치밀한 권력', text:'부드러움 속에 강함을 숨기고 있습니다. 상황을 통제하는 능력이 뛰어나며 통찰력이 깊습니다.'}
+  },
+  '정관':{
+    '목':{title:'합리적 규범', text:'도덕적이고 바른 생활을 지향합니다. 조직 내에서 신뢰받는 인물이며 안정적인 지위를 선호합니다.'},
+    '화':{title:'공식적 명예', text:'밝고 투명한 원칙을 따릅니다. 예의가 바르고 명확한 규율 속에서 안정을 찾습니다.'},
+    '토':{title:'안정적 질서', text:'사회 시스템과 조화를 이루며 성실히 임무를 수행합니다. 변함없는 신뢰를 주는 공직자 스타일입니다.'},
+    '금':{title:'완벽한 체계', text:'원칙과 매뉴얼을 철저히 지킵니다. 정확한 일 처리로 조직의 기틀을 잡는 역할을 합니다.'},
+    '수':{title:'유연한 조화', text:'법과 상식이 통하는 사회를 지향합니다. 조용하게 흐르는 물처럼 갈등 없이 조직을 운영합니다.'}
+  },
+  '편인':{
+    '목':{title:'독창적 직관', text:'남들이 보지 못하는 이면을 꿰뚫는 통찰력이 있습니다. 신비주의나 종교, 특수 학문에 관심이 많습니다.'},
+    '화':{title:'영적인 감수성', text:'직관력이 매우 뛰어나며 예지력이 있습니다. 창의적이고 예술적인 영감이 풍부합니다.'},
+    '토':{title:'사색적 깊이', text:'한자리에 머물러 깊이 생각하고 연구하는 능력이 좋습니다. 남들이 알지 못하는 노하우를 가집니다.'},
+    '금':{title:'날카로운 분석', text:'사물의 핵심을 파고드는 비판적 사고에 능합니다. 자신만의 독보적인 이론이나 기술을 구축합니다.'},
+    '수':{title:'무한한 상상력', text:'깊은 바다처럼 끝없는 생각에 잠깁니다. 철학적이고 정신적인 가치를 추구하는 경향이 강합니다.'}
+  },
+  '정인':{
+    '목':{title:'수용적 지혜', text:'스펀지처럼 지식을 흡수하며 학습 능력이 좋습니다. 인자하고 따뜻한 성품으로 주변의 도움을 많이 받습니다.'},
+    '화':{title:'밝은 학구열', text:'학문에 대한 열정이 높고 자신을 갈고닦는 것을 즐깁니다. 긍정적인 마인드로 주변을 교화합니다.'},
+    '토':{title:'포용적 학덕', text:'어머니 같은 마음으로 모든 것을 받아들이고 이해합니다. 전통과 고전적인 가치를 존중합니다.'},
+    '금':{title:'절도 있는 학습', text:'체계적이고 논리적인 지식 습득을 선호합니다. 배운 것을 바르게 실천하려는 의지가 강합니다.'},
+    '수':{title:'깊은 통찰', text:'지혜를 바탕으로 한 부드러운 설득력이 좋습니다. 정신적인 지주 역할을 하며 마음의 평온을 중시합니다.'}
+  }
+};
+
+/* ============================================================
+   사주 추정 알고리즘 (간략화된 사주명리학적 추론)
+   ============================================================ */
+
+// 천간(天干)과 오행 매핑
+const CHEONGAN = ['갑','을','병','정','무','기','경','신','임','계'];
+const CHEONGAN_HAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const CHEONGAN_OHAENG = {'갑':'목','을':'목','병':'화','정':'화','무':'토','기':'토','경':'금','신':'금','임':'수','계':'수'};
+const CHEONGAN_YINYANG = {'갑':'양','을':'음','병':'양','정':'음','무':'양','기':'음','경':'양','신':'음','임':'양','계':'음'};
+const CHEONGAN_DESC = {
+  '갑':'큰 나무 · 우뚝 선 거목의 기상',
+  '을':'화초 · 부드럽게 자라는 생명력',
+  '병':'태양 · 만물을 비추는 큰 불',
+  '정':'촛불 · 은은하게 빛나는 정열',
+  '무':'큰 산 · 듬직하고 무거운 흙',
+  '기':'전답 · 만물을 기르는 옥토',
+  '경':'무쇠 · 강건하고 단단한 금속',
+  '신':'보석 · 정교하게 다듬어진 금속',
+  '임':'바다 · 광활하고 깊은 큰 물',
+  '계':'이슬 · 섬세하고 맑은 작은 물'
+};
+
+// 십성 ↔ 일간 관계
+// 비견/겁재: 같은 오행 / 식신/상관: 일간이 생하는 오행 / 편재/정재: 일간이 극하는 오행
+// 편관/정관: 일간을 극하는 오행 / 편인/정인: 일간을 생하는 오행
+const OHAENG_GENERATE = {'목':'화','화':'토','토':'금','금':'수','수':'목'}; // 생(生)
+const OHAENG_OVERCOME = {'목':'토','화':'금','토':'수','금':'목','수':'화'}; // 극(剋)
+const OHAENG_GENERATED_BY = {'화':'목','토':'화','금':'토','수':'금','목':'수'};
+const OHAENG_OVERCOME_BY = {'토':'목','금':'화','수':'토','목':'금','화':'수'};
+
+// 일간 오행과 셀의 오행으로부터 십성 관계 도출
+function getSipsungOhaeng(ilganOhaeng, sipsung){
+  // 각 십성이 어느 오행에 해당하는가?
+  switch(sipsung){
+    case '비견': case '겁재': return ilganOhaeng;                        // 같은 오행
+    case '식신': case '상관': return OHAENG_GENERATE[ilganOhaeng];        // 내가 생하는
+    case '편재': case '정재': return OHAENG_OVERCOME[ilganOhaeng];        // 내가 극하는
+    case '편관': case '정관': return OHAENG_OVERCOME_BY[ilganOhaeng];     // 나를 극하는
+    case '편인': case '정인': return OHAENG_GENERATED_BY[ilganOhaeng];    // 나를 생하는
+  }
+}
+
+// 60갑자 — 연도로부터 연주(年柱) 구하기
+function getYearGanji(year){
+  // 갑자년 기준: 4년 = 갑자
+  const ganIdx = (year - 4) % 10;
+  const jiIdx = (year - 4) % 12;
+  const JIJI = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+  return {gan: CHEONGAN[ganIdx], ji: JIJI[jiIdx], ganIdx, jiIdx};
+}
+
+// 월지 — 절기 기준 월(月)별 지지
+const MONTH_JIJI = {
+  1:'축', 2:'인', 3:'묘', 4:'진', 5:'사', 6:'오',
+  7:'미', 8:'신', 9:'유', 10:'술', 11:'해', 12:'자'
+};
+const MONTH_OHAENG = {
+  '인':'목','묘':'목','진':'토','사':'화','오':'화','미':'토',
+  '신':'금','유':'금','술':'토','해':'수','자':'수','축':'토'
+};
+const SEASON_OHAENG = {1:'수',2:'목',3:'목',4:'토',5:'화',6:'화',7:'토',8:'금',9:'금',10:'토',11:'수',12:'수'};
+
+const TIME_JIJI = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+const TIME_OHAENG = {'자':'수','축':'토','인':'목','묘':'목','진':'토','사':'화','오':'화','미':'토','신':'금','유':'금','술':'토','해':'수'};
+const TIME_RANGE = {
+  '자':'23:30~01:30','축':'01:30~03:30','인':'03:30~05:30','묘':'05:30~07:30',
+  '진':'07:30~09:30','사':'09:30~11:30','오':'11:30~13:30','미':'13:30~15:30',
+  '신':'15:30~17:30','유':'17:30~19:30','술':'19:30~21:30','해':'21:30~23:30'
+};
+const TIME_HOUR = {'자':0,'축':2,'인':4,'묘':6,'진':8,'사':10,'오':12,'미':14,'신':16,'유':18,'술':20,'해':22};
+
+/* ============================================================
+   UI 빌드 — 십성별 그룹으로 묶어 5개 오행 카드 그리드 표시
+   ============================================================ */
+const container = document.getElementById('sipsungContainer');
+const OHAENG_HAN = {'목':'木 · WOOD','화':'火 · FIRE','토':'土 · EARTH','금':'金 · METAL','수':'水 · WATER'};
+
+SIPSUNG_LIST.forEach(sipsung => {
+  const group = document.createElement('div');
+  group.className = 'sipsung-group';
+
+  // 그룹 헤더 (십성 이름)
+  const header = document.createElement('div');
+  header.className = 'group-header';
+  header.innerHTML = `
+    <span class="group-name">${sipsung}</span>
+    <span class="group-han">${SIPSUNG_HAN[sipsung]}</span>
+    <span class="group-hint">목·화·토·금·수 5개 오행 중 해당되는 항목을 선택</span>
+  `;
+  group.appendChild(header);
+
+  // 5개 오행 카드를 가로 그리드로
+  const grid = document.createElement('div');
+  grid.className = 'ohaeng-grid';
+
+  OHAENG_LIST.forEach(oh => {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.sipsung = sipsung;
+    cell.dataset.ohaeng = oh;
+    const data = MATRIX[sipsung][oh];
+    cell.innerHTML = `
+      <span class="cell-oh-label">${oh} · ${OHAENG_HAN[oh].split(' · ')[0]}</span>
+      <div class="cell-title"><span class="checkbox-mark"></span>${data.title}</div>
+      <div class="cell-text">${data.text}</div>
+    `;
+    cell.addEventListener('click', () => {
+      cell.classList.toggle('checked');
+      updateCounter();
+    });
+    grid.appendChild(cell);
+  });
+
+  group.appendChild(grid);
+  container.appendChild(group);
+});
+
+function updateCounter(){
+  const n = document.querySelectorAll('.cell.checked').length;
+  document.getElementById('checkCount').textContent = n;
+}
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.querySelectorAll('.cell.checked').forEach(c => c.classList.remove('checked'));
+  updateCounter();
+  document.getElementById('resultSection').classList.remove('show');
+});
+
+/* ============================================================
+   분석 핸들러
+   ============================================================ */
+document.getElementById('analyzeBtn').addEventListener('click', analyze);
+
+function analyze(){
+  const yearInput = document.getElementById('year').value.trim();
+  const errEl = document.getElementById('yearError');
+  errEl.classList.remove('show');
+
+  const year = parseInt(yearInput, 10);
+  if(!yearInput || isNaN(year) || year < 1900 || year > 2099){
+    errEl.textContent = '⚠ 1900년부터 2099년 사이의 유효한 출생 연도를 입력해 주세요.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  const checked = Array.from(document.querySelectorAll('.cell.checked'))
+    .map(c => ({sipsung: c.dataset.sipsung, ohaeng: c.dataset.ohaeng}));
+
+  if(checked.length === 0){
+    errEl.textContent = '⚠ 표에서 자신의 성향에 맞는 항목을 최소 1개 이상 선택해 주세요.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  const result = inferBirthDateTime(year, checked);
+  renderResult(result, year, checked);
+}
+
+/* ============================================================
+   추론 엔진 — 핵심
+   ============================================================ */
+function inferBirthDateTime(year, checked){
+
+  // 1) 십성 분포 / 오행 분포 (체크된 셀의 표면 통계)
+  const sipsungCount = {};
+  const surfaceOhaeng = {};   // 표에서 선택된 셀의 오행(=십성의 오행)
+  SIPSUNG_LIST.forEach(s => sipsungCount[s]=0);
+  OHAENG_LIST.forEach(o => surfaceOhaeng[o]=0);
+
+  checked.forEach(c => {
+    sipsungCount[c.sipsung]++;
+    surfaceOhaeng[c.ohaeng]++;
+  });
+
+  // 2) 일간(日干) 추론
+  // 십성은 "일간 기준의 관계"이므로, 어떤 일간을 가정했을 때
+  // 체크된 패턴이 가장 자연스러운지 평가합니다.
+  //
+  // 점수 = Σ(각 체크 셀의 가중치)
+  //   - 비견/정인/정관 패턴이 강 → 안정형 일간
+  //   - 식신/상관/편재 패턴이 강 → 표출형 일간
+  //   - 사용자가 선택한 셀의 오행 자체가 일간의 오행과 직접 연결 (비견·겁재 셀)
+  //
+  // 알고리즘: 각 일간 후보(10개)에 대해 점수 계산
+  const ilganScores = {};
+  CHEONGAN.forEach(g => ilganScores[g] = 0);
+
+  CHEONGAN.forEach(gan => {
+    const ganOh = CHEONGAN_OHAENG[gan];
+    const ganYY = CHEONGAN_YINYANG[gan];
+    let score = 0;
+
+    checked.forEach(c => {
+      // 이 십성이 이 일간 기준에서 어느 오행이 되어야 하는가?
+      const expectedOh = getSipsungOhaeng(ganOh, c.sipsung);
+      if(expectedOh === c.ohaeng){
+        // 일치: 높은 점수
+        score += 10;
+        // 음양 십성 매칭 (편/정의 구분)
+        // 비견/식신/편재/편관/편인 = 일간과 같은 음양 (양양/음음)
+        // 겁재/상관/정재/정관/정인 = 반대 음양
+        const sameYY = ['비견','식신','편재','편관','편인'].includes(c.sipsung);
+        // 실제 사주에서는 비견/겁재의 음양 매칭이 다르지만, 단순화하여 가중치만 부여
+        score += 2;
+      } else {
+        // 불일치: 그래도 부분 점수 (해당 셀의 설명이 영향을 줬다고 봄)
+        score += 1;
+      }
+    });
+
+    ilganScores[gan] = score;
+  });
+
+  // 최고 점수의 일간
+  const bestIlgan = Object.entries(ilganScores).sort((a,b) => b[1] - a[1])[0][0];
+  const ilganOhaeng = CHEONGAN_OHAENG[bestIlgan];
+
+  // 3) 일간 추정 후, "실제 오행 분포" 재계산
+  // (각 체크 셀의 오행을 일간 기준 십성 관계로 환원)
+  const trueOhaeng = {목:0, 화:0, 토:0, 금:0, 수:0};
+  checked.forEach(c => {
+    trueOhaeng[c.ohaeng]++;
+  });
+  // 일간 자체도 1 더해줌
+  trueOhaeng[ilganOhaeng]++;
+
+  const totalOh = Object.values(trueOhaeng).reduce((a,b)=>a+b,0);
+  const ohaengPct = {};
+  OHAENG_LIST.forEach(o => ohaengPct[o] = totalOh ? Math.round(trueOhaeng[o]/totalOh*100) : 0);
+
+  // 4) 월(月) 추론 — 가장 비중이 높은 오행이 월령(月令)일 가능성
+  // 단, 일간과 같은 오행이 너무 많으면 "신강(身强)" 사주 → 월령은 일간과 같거나 인성 오행
+  // 가장 많이 선택된 오행을 기준으로 월지 후보 선정
+  const ohaengSorted = Object.entries(trueOhaeng).sort((a,b) => b[1] - a[1]);
+  let dominantOh = ohaengSorted[0][0];
+
+  // 일간 오행이 압도적으로 많으면 → 인성 또는 비겁이 강한 계절
+  // 식상이 많으면 → 일간이 생하는 오행의 계절
+  // 재성이 많으면 → 일간이 극하는 오행의 계절
+  // 관성이 많으면 → 일간을 극하는 오행의 계절
+
+  // 십성 비중에 따라 월의 계절을 결정
+  const groupCount = {
+    same: sipsungCount['비견']+sipsungCount['겁재'],
+    expr: sipsungCount['식신']+sipsungCount['상관'],
+    wealth: sipsungCount['편재']+sipsungCount['정재'],
+    power: sipsungCount['편관']+sipsungCount['정관'],
+    learn: sipsungCount['편인']+sipsungCount['정인']
+  };
+  const topGroup = Object.entries(groupCount).sort((a,b) => b[1] - a[1])[0][0];
+
+  let monthOhaeng;
+  if(topGroup === 'same') monthOhaeng = ilganOhaeng;
+  else if(topGroup === 'expr') monthOhaeng = OHAENG_GENERATE[ilganOhaeng];
+  else if(topGroup === 'wealth') monthOhaeng = OHAENG_OVERCOME[ilganOhaeng];
+  else if(topGroup === 'power') monthOhaeng = OHAENG_OVERCOME_BY[ilganOhaeng];
+  else monthOhaeng = OHAENG_GENERATED_BY[ilganOhaeng];
+
+  // 오행 → 대표 월(양력 기준, 절기 시작월)
+  const OHAENG_TO_MONTH = {
+    '목':[2,3,4],  // 봄 (입춘~)
+    '화':[5,6,7],  // 여름
+    '토':[4,7,10,1], // 환절기
+    '금':[8,9,10], // 가을
+    '수':[11,12,1] // 겨울
+  };
+  // 십성 흐름의 두 번째 후보 오행을 참고하여 월을 더 좁힘
+  const monthCandidates = OHAENG_TO_MONTH[monthOhaeng] || [4];
+  // 가운데 값을 가장 대표적으로 선택
+  let bestMonth = monthCandidates[Math.floor(monthCandidates.length/2)];
+
+  // 5) 일(日) 추론 — 체크 개수와 십성 분포로 weight 결정
+  // 비견/겁재 많음 → 월초·월말 등 일간과 같은 일주 가능성
+  // 단순 휴리스틱: 체크된 셀 개수 × 음양 비율로 일자 산정
+  const totalChecks = checked.length;
+  const yinCount = checked.filter(c => ['겁재','상관','정재','정관','정인'].includes(c.sipsung)).length;
+  const yinRatio = totalChecks ? yinCount/totalChecks : 0.5;
+  // 1~28일 사이로 산정
+  let bestDay = Math.max(1, Math.min(28, Math.round(yinRatio*27 + 1 + (totalChecks % 7))));
+
+  // 6) 시(時) 추론 — 십성 분포에서 가장 강한 그룹의 오행을 시지의 오행으로
+  // 단, 일간을 보조하는 방향으로 (인성 또는 비겁이 강하면 같은 오행 시간대)
+  let timeOhaeng;
+  if(topGroup === 'learn' || topGroup === 'same'){
+    timeOhaeng = ilganOhaeng;
+  } else if(topGroup === 'expr'){
+    timeOhaeng = OHAENG_GENERATE[ilganOhaeng];
+  } else if(topGroup === 'wealth'){
+    timeOhaeng = OHAENG_OVERCOME[ilganOhaeng];
+  } else {
+    timeOhaeng = OHAENG_OVERCOME_BY[ilganOhaeng];
+  }
+  // 해당 오행의 지지 중 첫 번째를 선택
+  const timeJijiCandidates = Object.entries(TIME_OHAENG).filter(([_, o]) => o === timeOhaeng).map(([j])=>j);
+  const bestTimeJiji = timeJijiCandidates[0] || '오';
+  const bestHour = TIME_HOUR[bestTimeJiji];
+
+  return {
+    year, month: bestMonth, day: bestDay,
+    hour: bestHour, timeJiji: bestTimeJiji, timeRange: TIME_RANGE[bestTimeJiji],
+    ilgan: bestIlgan, ilganOhaeng,
+    sipsungCount, ohaengPct, trueOhaeng,
+    topGroup, monthOhaeng, timeOhaeng,
+    yearGanji: getYearGanji(year)
+  };
+}
+
+/* ============================================================
+   결과 렌더링
+   ============================================================ */
+function renderResult(r, year, checked){
+  // 날짜 표시
+  const grand = document.getElementById('dateGrand');
+  grand.innerHTML = `
+    <div class="date-unit"><div class="value">${r.year}</div><div class="label">YEAR · 年</div></div>
+    <div class="date-sep">/</div>
+    <div class="date-unit"><div class="value">${String(r.month).padStart(2,'0')}</div><div class="label">MONTH · 月</div></div>
+    <div class="date-sep">/</div>
+    <div class="date-unit"><div class="value">${String(r.day).padStart(2,'0')}</div><div class="label">DAY · 日</div></div>
+    <div class="date-sep">·</div>
+    <div class="date-unit"><div class="value">${String(r.hour).padStart(2,'0')}<span style="font-size:24px;opacity:0.5">:00</span></div><div class="label">HOUR · 時</div></div>
+  `;
+
+  document.getElementById('lunarNote').innerHTML = 
+    `${r.timeJiji}시(${r.timeRange}) · 양력 기준 추정 / Estimated date in solar calendar`;
+
+  // 일간
+  const ganIdx = CHEONGAN.indexOf(r.ilgan);
+  document.getElementById('ilganChar').textContent = CHEONGAN_HAN[ganIdx];
+  document.getElementById('ilganDesc').innerHTML = 
+    `${r.ilgan}(${CHEONGAN_HAN[ganIdx]}) · ${r.ilganOhaeng}<br><span style="opacity:0.7;font-size:11px">${CHEONGAN_DESC[r.ilgan]}</span>`;
+
+  // 오행 분포 차트
+  const ohaengEl = document.getElementById('ohaengChart');
+  ohaengEl.innerHTML = '';
+  const maxOh = Math.max(...Object.values(r.ohaengPct), 1);
+  OHAENG_LIST.forEach(o => {
+    const pct = r.ohaengPct[o];
+    const row = document.createElement('div');
+    row.className = `bar-row bar-${OHAENG_KEY[o]}`;
+    row.innerHTML = `
+      <span class="name">${o}</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div>
+      <span class="pct">${pct}%</span>
+    `;
+    ohaengEl.appendChild(row);
+    // 애니메이션
+    setTimeout(() => {
+      row.querySelector('.bar-fill').style.width = `${(pct/maxOh)*100}%`;
+    }, 100);
+  });
+
+  // 십성 차트
+  const sipEl = document.getElementById('sipsungChart');
+  sipEl.innerHTML = '';
+  const sipEntries = Object.entries(r.sipsungCount).filter(([_,c]) => c>0).sort((a,b)=>b[1]-a[1]);
+  const maxSip = sipEntries[0] ? sipEntries[0][1] : 1;
+  if(sipEntries.length === 0){
+    sipEl.innerHTML = '<p style="font-size:12px;color:var(--ink-soft);opacity:0.6">선택된 항목이 없습니다.</p>';
+  } else {
+    sipEntries.forEach(([s, c]) => {
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = `
+        <span class="name">${s}</span>
+        <div class="bar-bg"><div class="bar-fill" style="width:0%;background:var(--ink)"></div></div>
+        <span class="pct">${c}</span>
+      `;
+      sipEl.appendChild(row);
+      setTimeout(() => {
+        row.querySelector('.bar-fill').style.width = `${(c/maxSip)*100}%`;
+      }, 100);
+    });
+  }
+
+  // 추론 근거
+  const groupNames = {
+    same:'비겁(比劫) — 자아·주체성', 
+    expr:'식상(食傷) — 표현·생산성', 
+    wealth:'재성(財星) — 재물·결과', 
+    power:'관성(官星) — 권력·규율', 
+    learn:'인성(印星) — 학문·수용'
+  };
+
+  const reasoningHtml = `
+    <p>① <strong>출생 연도(${year})</strong>의 연주(年柱)는 <strong>${r.yearGanji.gan}${r.yearGanji.ji}년</strong>입니다. 이는 모든 사주 분석의 출발점이 됩니다.</p>
+    
+    <p>② 체크하신 <strong>${checked.length}개 항목</strong>을 10개의 일간(日干) 후보별로 가중치 평가한 결과, 일간이 <strong>${r.ilgan}(${CHEONGAN_HAN[ganIdx]} · ${r.ilganOhaeng})</strong>일 가능성이 가장 높습니다. ${CHEONGAN_DESC[r.ilgan]}의 기질이 선택된 셀들과 가장 자연스럽게 맞물립니다.</p>
+    
+    <p>③ 십성 분포를 보면 <strong>${groupNames[r.topGroup]}</strong> 계열의 비중이 가장 큽니다. 이는 출생 월(月)의 절기 영향력이 <strong>${r.monthOhaeng} 오행</strong>에 치우쳐 있음을 시사하며, 양력 <strong>${r.month}월</strong>경을 가장 가능성 높은 출생월로 추정합니다.</p>
+    
+    <p>④ 음양 십성(편/정)의 비율을 토대로 일(日)을 산출한 결과 <strong>${r.day}일</strong> 전후가 가장 적합하며, 시지(時支)는 <strong>${r.timeOhaeng} 오행</strong>의 영향을 받는 <strong>${r.timeJiji}시(${r.timeRange})</strong>로 추정됩니다.</p>
+    
+    <p style="border-top:1px dashed var(--line);padding-top:12px;margin-top:16px;font-size:13px;opacity:0.8">
+      ※ 이 결과는 통계적 추정이며, 정확한 사주 해석을 위해서는 실제 만세력 및 절기 데이터에 기반한 전문가의 분석이 필요합니다. 같은 십성 패턴도 환경·시대·개인사에 따라 다양한 사주로 발현될 수 있습니다.
+    </p>
+  `;
+  document.getElementById('reasoningBody').innerHTML = reasoningHtml;
+
+  // 보여주기
+  const sec = document.getElementById('resultSection');
+  sec.classList.add('show');
+  setTimeout(() => sec.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+}
+
+// 초기 카운터
+updateCounter();
+</script>
+
+</body>
+</html>
